@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>UV Indicator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Titan+One&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="/styles/main.css">
+
+</head>
+
+<body>
+  <!-- Animated Sun -->
+  <div class="sun"></div>
+
+  <!-- Moving Clouds -->
+  <div class="cloud1"></div>
+  <div class="cloud2"></div>
+
+  <h1>Let's Protect Our Skin</h1>
+  <form action="/" method="POST">
+  <input class = "textBox" type="text" name="lat" placeholder="Enter latitude" required>
+  <input class = "textBox" type="text" name="lng" placeholder="Enter longitude" required>
+  <button class = "textBox" type="submit">Get UV Index</button>
+</form>
+
+<% if (uv_index !== null && uv_index !== undefined) { %>
+    <p>UV Index: <%= uv_index %></p>
+    <% if (uv_index <= 0){ %> 
+        <p class = "advice">No need to apply sun protection!🟢</p>
+        
+    <% } else { %> 
+        <p class = "advice">Please apply sun protection!☀️⚠️</p>
+    <% } %>
+<% } else { %>
+    <p>Please enter your location</p>
+<% } %>
+</body>
+
+</html>
